@@ -2,15 +2,48 @@
 <html lang="en">
 
 <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-01EBNG86F0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <!-- Analytics load after the page is ready to protect first paint. -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ window.dataLayer.push(arguments); }
 
-  gtag('config', 'G-01EBNG86F0');
-</script>
+        (function () {
+            let analyticsStarted = false;
+            const loadAnalytics = function () {
+                if (analyticsStarted) return;
+                analyticsStarted = true;
+
+                const ga = document.createElement("script");
+                ga.async = true;
+                ga.src = "https://www.googletagmanager.com/gtag/js?id=G-01EBNG86F0";
+                document.head.appendChild(ga);
+                gtag("js", new Date());
+                gtag("config", "G-01EBNG86F0");
+
+                window.clarity = window.clarity || function () {
+                    (window.clarity.q = window.clarity.q || []).push(arguments);
+                };
+                const clarityScript = document.createElement("script");
+                clarityScript.async = true;
+                clarityScript.src = "https://www.clarity.ms/tag/y6762sso1q";
+                document.head.appendChild(clarityScript);
+            };
+
+            const scheduleAnalytics = function () {
+                if ("requestIdleCallback" in window) {
+                    window.requestIdleCallback(loadAnalytics, { timeout: 2500 });
+                } else {
+                    window.setTimeout(loadAnalytics, 1200);
+                }
+            };
+
+            if (document.readyState === "complete") {
+                scheduleAnalytics();
+            } else {
+                window.addEventListener("load", scheduleAnalytics, { once: true });
+            }
+        })();
+    </script>
     <meta charset="UTF-8">
 
     <meta
@@ -134,9 +167,11 @@
     >
 
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         rel="stylesheet"
     >
+
+    <link rel="preload" as="image" href="hero-it.webp" fetchpriority="high">
 
     <!-- Main stylesheet -->
 
@@ -185,21 +220,7 @@
     }
     </script>
 
-    <!-- Microsoft Clarity -->
-
-    <script>
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){
-                (c[a].q=c[a].q||[]).push(arguments)
-            };
-            t=l.createElement(r);
-            t.async=1;
-            t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];
-            y.parentNode.insertBefore(t,y);
-        })
-        (window, document, "clarity", "script", "y6762sso1q");
-    </script>
+    <!-- Microsoft Clarity is initialized by the idle analytics loader above. -->
 </head>
 
 <body>
