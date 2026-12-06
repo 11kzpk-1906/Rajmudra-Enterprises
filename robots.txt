@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://id-preview--902b6e27-4ec7-4133-b4a9-da28564f2299.lovable.app/sitemap.xml
+Sitemap: https://www.rajmudraent.com/sitemap.xml
