@@ -5536,3 +5536,27 @@ img {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* =========================================================
+   ACCESSIBILITY — keyboard skip navigation
+   ========================================================= */
+
+.skip-link {
+    position: absolute;
+    top: -5rem;
+    left: 1rem;
+    z-index: 10002;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--bg);
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    transition: top var(--duration-fast) ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
