@@ -900,7 +900,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const root = document.documentElement;
     if (reduce) return;
 
-    document.body.insertAdjacentHTML("afterbegin", '<div class="motion-orb" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div><div class="motion-progress" aria-hidden="true"></div>');
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    document.body.insertAdjacentHTML(
+        "afterbegin",
+        (finePointer
+            ? '<div class="motion-orb" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>'
+            : '') + '<div class="motion-progress" aria-hidden="true"></div>'
+    );
     document.body.classList.add("motion-ready");
 
     const reveal = [...document.querySelectorAll(".reveal, section, .solution-card, .service-card, .project-card, .about-card, .stat, .contact-details > *, footer, [data-motion-reveal]")];
@@ -940,18 +946,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const ring=document.querySelector(".cursor-ring"), orb=document.querySelector(".motion-orb");
     let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
-    addEventListener("mousemove",e=>{
-        mx=e.clientX; my=e.clientY;
-        root.style.setProperty("--mx",(mx/innerWidth*100)+"%");
-        root.style.setProperty("--my",(my/innerHeight*100)+"%");
-    },{passive:true});
-    const cursorFrame=()=>{
-        rx+=(mx-rx)*.18; ry+=(my-ry)*.18;
-        if(ring){ring.style.left=rx+"px";ring.style.top=ry+"px";ring.style.opacity="1"}
-        if(orb){orb.style.left=mx+"px";orb.style.top=my+"px"}
-        requestAnimationFrame(cursorFrame);
-    };
-    cursorFrame();
+    if (finePointer) {
+        addEventListener("mousemove", e => {
+            mx = e.clientX;
+            my = e.clientY;
+            root.style.setProperty("--mx", (mx / innerWidth * 100) + "%");
+            root.style.setProperty("--my", (my / innerHeight * 100) + "%");
+        }, { passive: true });
+
+        let cursorRunning = false;
+        const cursorFrame = () => {
+            if (document.hidden) {
+                cursorRunning = false;
+                return;
+            }
+            rx += (mx - rx) * .18;
+            ry += (my - ry) * .18;
+            if (ring) {
+                ring.style.left = rx + "px";
+                ring.style.top = ry + "px";
+                ring.style.opacity = "1";
+            }
+            if (orb) {
+                orb.style.left = mx + "px";
+                orb.style.top = my + "px";
+            }
+            requestAnimationFrame(cursorFrame);
+        };
+        const startCursor = () => {
+            if (cursorRunning || document.hidden) return;
+            cursorRunning = true;
+            requestAnimationFrame(cursorFrame);
+        };
+        document.addEventListener("visibilitychange", startCursor);
+        startCursor();
+    }
     document.querySelectorAll("a,button,[data-motion-tilt]").forEach(el=>{
         el.addEventListener("mouseenter",()=>ring?.classList.add("is-hover"));
         el.addEventListener("mouseleave",()=>ring?.classList.remove("is-hover"));
