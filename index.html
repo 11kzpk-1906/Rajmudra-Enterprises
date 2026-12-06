@@ -51,6 +51,20 @@
         content="width=device-width, initial-scale=1.0"
     >
 
+    <!-- Apply the saved/system theme before CSS paints to prevent a theme flash. -->
+    <script>
+        (function () {
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem("rajmudra-theme"); } catch (_) {}
+            const systemPrefersLight = window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: light)").matches;
+            const theme = savedTheme === "light" || savedTheme === "dark"
+                ? savedTheme : (systemPrefersLight ? "light" : "dark");
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.style.colorScheme = theme;
+        })();
+    </script>
+
     <title>Rajmudra Enterprises | IT Hardware, CCTV & Security Solutions</title>
 
     <meta
@@ -80,7 +94,7 @@
 
     <meta
         name="color-scheme"
-        content="dark"
+        content="light dark"
     >
 
     <link
@@ -352,6 +366,14 @@
 
             </nav>
 
+            <!-- Theme switcher (desktop) -->
+            <button class="theme-toggle theme-toggle-desktop" type="button"
+                aria-label="Switch to light mode" aria-pressed="false" title="Switch theme">
+                <span class="theme-toggle-icon theme-icon-sun" aria-hidden="true">☼</span>
+                <span class="theme-toggle-icon theme-icon-moon" aria-hidden="true">☾</span>
+                <span class="theme-toggle-label" data-theme-label>Light mode</span>
+            </button>
+
 
             <!-- Header CTA -->
 
@@ -422,6 +444,13 @@
             <a href="#contact">
                 Contact
             </a>
+
+            <button class="theme-toggle theme-toggle-mobile" type="button"
+                aria-label="Switch to light mode" aria-pressed="false" title="Switch theme">
+                <span class="theme-toggle-icon theme-icon-sun" aria-hidden="true">☼</span>
+                <span class="theme-toggle-icon theme-icon-moon" aria-hidden="true">☾</span>
+                <span class="theme-toggle-label" data-theme-label>Light mode</span>
+            </button>
 
             <a
                 href="#contact"

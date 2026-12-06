@@ -42,6 +42,56 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
+       THEME SWITCHER — persistent preference + system default
+       ===================================================== */
+    const themeMeta = $('meta[name="theme-color"]');
+    const themeControls = [...document.querySelectorAll(".theme-toggle")];
+    const getStoredTheme = () => {
+        try {
+            const stored = localStorage.getItem("rajmudra-theme");
+            return stored === "light" || stored === "dark" ? stored : null;
+        } catch { return null; }
+    };
+    const applyTheme = (theme, persist = true) => {
+        const nextTheme = theme === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = nextTheme;
+        document.documentElement.style.colorScheme = nextTheme;
+        if (persist) {
+            try { localStorage.setItem("rajmudra-theme", nextTheme); } catch {}
+        }
+        if (themeMeta) themeMeta.setAttribute("content", nextTheme === "light" ? "#f5f4f2" : "#070708");
+        themeControls.forEach(control => {
+            const next = nextTheme === "light" ? "dark" : "light";
+            control.setAttribute("aria-label", "Switch to " + next + " mode");
+            control.setAttribute("aria-pressed", String(nextTheme === "light"));
+            control.setAttribute("title", "Switch to " + next + " mode");
+            const label = $("[data-theme-label]", control);
+            if (label) label.textContent = next === "light" ? "Light mode" : "Dark mode";
+        });
+    };
+    themeControls.forEach(control => control.addEventListener("click", () => {
+        const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+        applyTheme(current === "light" ? "dark" : "light");
+    }));
+    const colorSchemePreference = window.matchMedia("(prefers-color-scheme: light)");
+    const syncSystemTheme = event => {
+        if (!getStoredTheme()) applyTheme(event.matches ? "light" : "dark", false);
+    };
+    if (colorSchemePreference.addEventListener) colorSchemePreference.addEventListener("change", syncSystemTheme);
+    else if (colorSchemePreference.addListener) colorSchemePreference.addListener(syncSystemTheme);
+    window.addEventListener("storage", event => {
+        if (event.key === "rajmudra-theme") {
+            const stored = getStoredTheme();
+            if (stored) applyTheme(stored, false);
+        }
+    });
+    applyTheme(document.documentElement.dataset.theme || getStoredTheme() ||
+        (colorSchemePreference.matches ? "light" : "dark"), false);
+
+
+
+
+    /* =====================================================
        PAGE LOADER
        ===================================================== */
 
