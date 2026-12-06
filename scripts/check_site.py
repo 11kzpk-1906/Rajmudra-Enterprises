@@ -90,7 +90,7 @@ def main():
             tree = ET.parse(SITEMAP_FILE)
             locations = [
                 node.text.strip()
-                for node in tree.getroot()
+                for node in tree.getroot().iter()
                 if node.tag.endswith("loc") and node.text
             ]
             if f"{SITE_ORIGIN}/" not in locations:
