@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
        THEME SWITCHER — persistent preference + system default
        ===================================================== */
     const themeMeta = $('meta[name="theme-color"]');
-    const themeControls = $(".theme-toggle");
+    const themeControls = [...document.querySelectorAll(".theme-toggle")];
     const getStoredTheme = () => {
         try {
             const stored = localStorage.getItem("rajmudra-theme");
