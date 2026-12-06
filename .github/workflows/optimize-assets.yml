@@ -33,6 +33,14 @@ jobs:
       - name: Convert and compress source images
         run: node scripts/optimize-images.cjs
 
+      - name: Validate JavaScript and generated assets
+        run: |
+          node --check script.js
+          node --check scripts/optimize-images.cjs
+          for asset in hero-it.webp it-hardware.webp cctv.webp access-fire-system.webp control-room.webp; do
+            test -s "$asset"
+          done
+
       - name: Commit generated WebP assets
         run: |
           git config user.name "github-actions[bot]"
