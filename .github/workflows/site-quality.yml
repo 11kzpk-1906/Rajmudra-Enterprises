@@ -23,5 +23,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check JavaScript syntax
+        run: node --check script.js
+
       - name: Validate HTML references, anchors and SEO files
         run: python scripts/check_site.py
