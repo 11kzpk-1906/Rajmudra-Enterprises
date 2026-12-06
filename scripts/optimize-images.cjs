@@ -16,7 +16,7 @@ const images = [
 
   for (const filename of images) {
     const input = path.resolve(filename);
-    const output = path.resolve(filename.replace(/\\.jpe?g$/i, ".webp"));
+    const output = path.resolve(path.basename(filename, path.extname(filename)) + ".webp");
     const metadata = await sharp(input).metadata();
     const before = (await fs.stat(input)).size;
 
