@@ -5727,3 +5727,29 @@ html[data-theme="light"] a:focus-visible, html[data-theme="light"] button:focus-
 }
 @media (min-width: 761px) { .theme-toggle-mobile { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .theme-toggle, html[data-theme] body, html[data-theme] .site-header { transition: none !important; } }
+
+
+/* Keep the theme switcher compact between tablet and desktop widths. */
+@media (min-width: 761px) and (max-width: 1080px) {
+    .theme-toggle { width: 40px; min-width: 40px; padding-inline: 0; }
+    .theme-toggle-label { display: none; }
+}
+
+/* Text-first fallback coverage for light-theme content sections. */
+html[data-theme="light"] main p,
+html[data-theme="light"] main li {
+    color: #5c555e;
+}
+html[data-theme="light"] main h1,
+html[data-theme="light"] main h2,
+html[data-theme="light"] main h3,
+html[data-theme="light"] main h4 {
+    color: #241f25;
+}
+html[data-theme="light"] .hero-title span,
+html[data-theme="light"] .section-title span,
+html[data-theme="light"] .about-copy .section-title span,
+html[data-theme="light"] .approach-title span,
+html[data-theme="light"] .contact-title span {
+    color: #bd1830;
+}
