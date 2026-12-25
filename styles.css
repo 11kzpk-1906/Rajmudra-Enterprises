@@ -401,3 +401,9 @@ html.show-loader .new-home{overflow:hidden}
  .new-home .manifesto-word{opacity:1!important}
  .new-home .service-visual img{transform:none!important}
 }
+
+/* Accessibility refinements */
+.new-home .skip-link{position:fixed;z-index:6000;top:12px;left:12px;padding:10px 14px;background:var(--paper);color:var(--forest);transform:translateY(-160%);transition:transform .2s}
+.new-home .skip-link:focus{transform:translateY(0)}
+.new-home.menu-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
