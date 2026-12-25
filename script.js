@@ -1,67 +1,20 @@
-(() => {
-"use strict";
+(()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const loader=$("#siteLoader");
-if(loader&&document.documentElement.classList.contains("show-loader")&&!reduce){
-  let finished=false;
-  const finish=()=>{if(finished)return;finished=true;loader.classList.add("is-done");try{localStorage.setItem("rajmudra-loader-seen","1")}catch(e){};setTimeout(()=>{loader.remove();document.documentElement.classList.remove("show-loader")},420)};
-  if(document.readyState==="complete")setTimeout(finish,820);else addEventListener("load",()=>setTimeout(finish,820),{once:true});
-  setTimeout(finish,1000);
-}
-const header=$("#siteHeader"),progress=$("#scrollProgress");let ticking=false;
-const updateScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{header?.classList.toggle("scrolled",scrollY>80);const max=document.documentElement.scrollHeight-innerHeight;if(progress)progress.style.width=(max>0?scrollY/max*100:0)+"%";ticking=false})};
-addEventListener("scroll",updateScroll,{passive:true});updateScroll();
-const toggle=$("#navToggle"),menu=$("#fullMenu"),menuLinks=$$(".menu-links a",menu||document);
-const closeMenu=()=>{toggle?.classList.remove("is-open");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open menu");menu?.classList.remove("is-open");menu?.setAttribute("aria-hidden","true");document.body.classList.remove("menu-open")};
-const openMenu=()=>{toggle?.classList.add("is-open");toggle?.setAttribute("aria-expanded","true");toggle?.setAttribute("aria-label","Close menu");menu?.classList.add("is-open");menu?.setAttribute("aria-hidden","false");document.body.classList.add("menu-open");if(window.gsap&&!reduce)gsap.fromTo(menuLinks,{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.55,stagger:.08,ease:"power3.out",overwrite:true});else menuLinks.forEach(a=>{a.style.opacity="1";a.style.transform="none"})};
-toggle?.addEventListener("click",()=>menu?.classList.contains("is-open")?closeMenu():openMenu());
-menuLinks.forEach(a=>a.addEventListener("click",closeMenu));addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+const header=$("#header"),progress=$("#readingProgress"),toggle=$("#navToggle"),nav=$("#nav");
+const closeNav=()=>{nav?.classList.remove("is-open");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open navigation");document.body.classList.remove("menu-open")};
+toggle?.addEventListener("click",()=>{const open=!nav.classList.contains("is-open");nav.classList.toggle("is-open",open);toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");document.body.classList.toggle("menu-open",open)});
+$$("a",nav||document).forEach(a=>a.addEventListener("click",closeNav));addEventListener("keydown",e=>{if(e.key==="Escape")closeNav()});
+let ticking=false;const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{header?.classList.toggle("scrolled",scrollY>40);const max=document.documentElement.scrollHeight-innerHeight;if(progress)progress.style.width=(max>0?scrollY/max*100:0)+"%";ticking=false})};addEventListener("scroll",onScroll,{passive:true});onScroll();
 $$("[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
-
+const counters=$$("[data-count]");const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const countUp=el=>{const target=Number(el.dataset.count),suffix=el.dataset.suffix||"";if(reduce){el.textContent=target.toLocaleString()+suffix;return}const start=performance.now(),duration=1500;const tick=now=>{const p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,3);el.textContent=Math.round(target*ease).toLocaleString()+suffix;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){countUp(entry.target);observer.unobserve(entry.target)}}),{threshold:.5});counters.forEach(el=>observer.observe(el))}else counters.forEach(countUp);
 const form=$("#enquiryForm"),status=$("#formStatus");
-form?.addEventListener("submit",e=>{
- e.preventDefault();let valid=true;
- $$("input,select,textarea",form).forEach(field=>{
-  const error=$(".field-error",field.parentElement);field.removeAttribute("aria-invalid");
-  if(error)error.textContent="";
-  if(!field.checkValidity()){valid=false;field.setAttribute("aria-invalid","true");if(error)error.textContent=field.validationMessage||"Please check this field."}
- });
- if(!valid){status.textContent="Please correct the highlighted fields and try again.";status.className="form-status is-error";const first=$('[aria-invalid="true"]',form);first?.focus();return}
- const data=Object.fromEntries(new FormData(form).entries());
- const message=["Rajmudra Enterprises — Website Enquiry","Name: "+data.name,"Phone: "+data.phone,"Email: "+data.email,"Service: "+data.service,"Message: "+data.message].join("\\n");
- const whatsapp="https://wa.me/919930899853?text="+encodeURIComponent(message);
- const email="mailto:info@rajmudraent.com?subject="+encodeURIComponent("Website enquiry — "+data.name)+"&body="+encodeURIComponent(message);
- window.open(whatsapp,"_blank","noopener,noreferrer");
- window.location.href=email;
- status.textContent="Your enquiry is prepared for both WhatsApp and email. Please press Send in each app to deliver it.";
- status.className="form-status is-ready";
+form?.addEventListener("submit",e=>{e.preventDefault();let valid=true;$$("input,select,textarea",form).forEach(field=>{const error=$(".field-error",field.parentElement);field.removeAttribute("aria-invalid");if(error)error.textContent="";if(!field.checkValidity()){valid=false;field.setAttribute("aria-invalid","true");if(error)error.textContent=field.validationMessage||"Please check this field."}});if(!valid){status.textContent="Please review the highlighted fields.";status.className="form-status is-error";$('[aria-invalid="true"]',form)?.focus();return}
+const data=Object.fromEntries(new FormData(form).entries());const message=["Rajmudra Enterprises — Website Enquiry","Name: "+data.name,"Phone: "+data.phone,"Email: "+data.email,"Service: "+data.service,"Message: "+data.message].join("\n");
+const whatsapp="https://wa.me/919930899853?text="+encodeURIComponent(message);const email="mailto:info@rajmudraent.com?subject="+encodeURIComponent("Website enquiry — "+data.name)+"&body="+encodeURIComponent(message);
+const popup=window.open(whatsapp,"_blank","noopener,noreferrer");window.location.href=email;
+status.textContent="Your enquiry is prepared for WhatsApp and email. Please press Send in each app to complete delivery.";status.className="form-status is-ready";if(!popup)status.textContent="Your email draft is opening. If WhatsApp did not open, use the phone number above to send your enquiry.";
 });
 $$("input,select,textarea",form||document).forEach(field=>field.addEventListener("input",()=>{if(field.checkValidity()){field.removeAttribute("aria-invalid");const error=$(".field-error",field.parentElement);if(error)error.textContent=""}}));
-
-if(window.gsap&&window.ScrollTrigger){
- gsap.registerPlugin(ScrollTrigger);
- const mm=gsap.matchMedia();
- mm.add("(prefers-reduced-motion: no-preference)",()=>{
-  const intro=gsap.timeline({defaults:{ease:"power3.out"}});
-  intro.from(".hero-line > span",{yPercent:110,duration:1,stagger:.12,delay:.12});
-  intro.to(".hero-button",{autoAlpha:1,y:0,duration:.65},"-=.32");
-  gsap.to(".hero-image",{scale:1,scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
-  gsap.to(".manifesto-word",{opacity:1,stagger:.1,ease:"none",scrollTrigger:{trigger:".manifesto",start:"top 78%",end:"bottom 38%",scrub:true}});
-  gsap.utils.toArray(".service-panel").forEach((panel)=>{
-   const img=$(".service-visual img",panel);
-   gsap.to(img,{scale:1,scrollTrigger:{trigger:panel,start:"top bottom",end:"bottom top",scrub:true}});
-  });
-  gsap.from(".about-reasons article",{y:24,autoAlpha:0,duration:.65,stagger:.12,ease:"power3.out",scrollTrigger:{trigger:".about-reasons",start:"top 82%"}});
-  gsap.utils.toArray(".figure strong").forEach(el=>{
-   const raw=el.getAttribute("data-count");
-   if(raw&&Number.isFinite(Number(raw))){const target=Number(raw),obj={value:0};gsap.to(obj,{value:target,duration:2,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 88%",once:true},onUpdate:()=>{el.textContent=Math.round(obj.value).toLocaleString()+el.getAttribute("data-suffix")}})}
-   else gsap.from(el,{y:16,autoAlpha:0,duration:.7,scrollTrigger:{trigger:el,start:"top 88%",once:true}});
-  });
-  gsap.utils.toArray(".process-icon path").forEach(path=>gsap.to(path,{strokeDashoffset:0,duration:1.4,ease:"power2.out",scrollTrigger:{trigger:path,start:"top 88%",once:true}}));
-  gsap.utils.toArray(".project-card").forEach(card=>gsap.from(card,{y:28,autoAlpha:0,duration:.7,scrollTrigger:{trigger:card,start:"top 88%",once:true}}));
-  return()=>{ScrollTrigger.getAll().forEach(t=>t.kill())};
- });
- mm.add("(max-width: 700px)",()=>{gsap.set(".service-panel",{clearProps:"position,top,minHeight"});});
-}
 })();
