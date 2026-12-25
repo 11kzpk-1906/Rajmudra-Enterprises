@@ -17,7 +17,7 @@ const closeMenu=()=>{toggle?.classList.remove("is-open");toggle?.setAttribute("a
 const openMenu=()=>{toggle?.classList.add("is-open");toggle?.setAttribute("aria-expanded","true");toggle?.setAttribute("aria-label","Close menu");menu?.classList.add("is-open");menu?.setAttribute("aria-hidden","false");document.body.classList.add("menu-open");if(window.gsap&&!reduce)gsap.fromTo(menuLinks,{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.55,stagger:.08,ease:"power3.out",overwrite:true});else menuLinks.forEach(a=>{a.style.opacity="1";a.style.transform="none"})};
 toggle?.addEventListener("click",()=>menu?.classList.contains("is-open")?closeMenu():openMenu());
 menuLinks.forEach(a=>a.addEventListener("click",closeMenu));addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
-$$("#[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
+$("[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
 
 const form=$("#enquiryForm"),status=$("#formStatus");
 form?.addEventListener("submit",e=>{
