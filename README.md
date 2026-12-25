@@ -1,46 +1,28 @@
 # Rajmudra Enterprises
 
-IT hardware, networking, CCTV surveillance, access control, and fire-alarm solutions for businesses across Mumbai, Thane, and Mira Road.
+A cinematic, multi-page website for Rajmudra Enterprises — IT hardware, networking, CCTV surveillance, access control, fire alarm systems and technical support for businesses across Mumbai, Thane and Mira Road.
 
 ## Website
-
 https://www.rajmudraent.com/
 
-## Services
-
-- IT hardware, computers, printers, and peripherals
-- LAN, Wi-Fi, routers, switches, and network installation
-- CCTV/IP cameras, DVR/NVR systems, and remote monitoring
-- Biometric, RFID, door-access, and attendance systems
-- Fire detection and alarm systems
-
-## Technology
-
-The website is a static frontend built with HTML, CSS, and JavaScript.
+## Site structure
+- `index.html` — home / brand introduction
+- `services.html` — six service areas and enquiry paths
+- `about.html` — company story, approach and service area
+- `contact.html` — contact details and WhatsApp enquiry form
+- `styles.css` — shared responsive design system
+- `script.js` — shared navigation, reveal effects and enquiry hand-off
 
 ## Run locally
+Clone the repository and open `index.html` in a browser, or use VS Code Live Server.
 
-```bash
-git clone https://github.com/11kzpk-1906/Rajmudra-Enterprises.git
-cd Rajmudra-Enterprises
-```
-
-Open `index.html` in a browser, or use VS Code with Live Server.
-
-## Main files
-
-- `index.html` — page content and metadata
-- `styles.css` — styling and responsive layout
-- `script.js` — interactive behaviour
-- `robots.txt` and `sitemap.xml` — search engine discovery
-- `CNAME` — custom-domain configuration for GitHub Pages
-
-Images and branding assets are stored at the repository root.
-
-## Before production changes
-
-Verify enquiry forms, contact details, accessibility, mobile layouts, analytics consent/privacy requirements, and deployment settings. Never commit private credentials or service-role keys.
+## Notes
+- Static HTML, CSS and vanilla JavaScript; no build step or runtime framework.
+- The enquiry form prepares a WhatsApp message for review; it is not a server-backed form.
+- Business facts and contact details should be verified by the business before publication.
+- No client logos, testimonials, certifications, project counts or unverified founding-year claims are presented as facts.
 
 ## Contact
-
-For current contact details and service information, visit the official website.
+Phone: +91 99308 99853  
+Email: info@rajmudraent.com  
+Location: Mira Road, Maharashtra, India
