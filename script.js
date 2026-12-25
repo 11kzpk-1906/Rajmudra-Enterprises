@@ -1,30 +1,61 @@
 (() => {
 "use strict";
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const loader=$("#siteLoader");
 if(loader&&document.documentElement.classList.contains("show-loader")&&!reduce){
-  document.body.classList.add("is-loading");
   let finished=false;
-  const finishLoader=()=>{
-    if(finished)return;finished=true;
-    loader.classList.add("is-done");
-    document.body.classList.remove("is-loading");
-    try{localStorage.setItem("rajmudra-loader-seen","1")}catch(e){}
-    setTimeout(()=>{loader.remove();document.documentElement.classList.remove("show-loader")},420);
-  };
-  if(document.readyState==="complete")setTimeout(finishLoader,820);
-  else window.addEventListener("load",()=>setTimeout(finishLoader,820),{once:true});
-  setTimeout(finishLoader,1000);
+  const finish=()=>{if(finished)return;finished=true;loader.classList.add("is-done");try{localStorage.setItem("rajmudra-loader-seen","1")}catch(e){};setTimeout(()=>{loader.remove();document.documentElement.classList.remove("show-loader")},420)};
+  if(document.readyState==="complete")setTimeout(finish,820);else addEventListener("load",()=>setTimeout(finish,820),{once:true});
+  setTimeout(finish,1000);
 }
-const header=$("#siteHeader"),line=$("#scrollLine");let busy=false;
-const scroll=()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{header?.classList.toggle("scrolled",scrollY>32);const max=document.documentElement.scrollHeight-innerHeight;if(line)line.style.width=(max>0?scrollY/max*100:0)+"%";busy=false})};
-addEventListener("scroll",scroll,{passive:true});scroll();
-const toggle=$("#navToggle"),nav=$("#mobileNav");
-const close=()=>{toggle?.classList.remove("open");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open navigation");nav?.classList.remove("open")};
-toggle?.addEventListener("click",()=>{const open=!nav?.classList.contains("open");nav?.classList.toggle("open",open);toggle.classList.toggle("open",open);toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation")});
-$$("a",nav||document).forEach(a=>a.addEventListener("click",close));addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-const form=$("#enquiryForm");form?.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);const msg=["Hello Rajmudra Enterprises, I'd like to discuss a project.","","Name: "+d.get("name"),"Phone: "+d.get("phone"),"Email: "+d.get("email"),"Service: "+d.get("service"),"Project details: "+(d.get("message")||"Not provided")].join("\n");window.open("https://wa.me/919930899853?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer")});
-const requested=new URLSearchParams(location.search).get("service"),select=$("#serviceSelect");if(requested&&select){const o=[...select.options].find(x=>x.text.toLowerCase().includes(requested.toLowerCase()));if(o)select.value=o.value}
+const header=$("#siteHeader"),progress=$("#scrollProgress");let ticking=false;
+const updateScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{header?.classList.toggle("scrolled",scrollY>80);const max=document.documentElement.scrollHeight-innerHeight;if(progress)progress.style.width=(max>0?scrollY/max*100:0)+"%";ticking=false})};
+addEventListener("scroll",updateScroll,{passive:true});updateScroll();
+const toggle=$("#navToggle"),menu=$("#fullMenu"),menuLinks=$$(".menu-links a",menu||document);
+const closeMenu=()=>{toggle?.classList.remove("is-open");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open menu");menu?.classList.remove("is-open");menu?.setAttribute("aria-hidden","true");document.body.classList.remove("menu-open")};
+const openMenu=()=>{toggle?.classList.add("is-open");toggle?.setAttribute("aria-expanded","true");toggle?.setAttribute("aria-label","Close menu");menu?.classList.add("is-open");menu?.setAttribute("aria-hidden","false");document.body.classList.add("menu-open");if(window.gsap&&!reduce)gsap.fromTo(menuLinks,{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.55,stagger:.08,ease:"power3.out",overwrite:true});else menuLinks.forEach(a=>{a.style.opacity="1";a.style.transform="none"})};
+toggle?.addEventListener("click",()=>menu?.classList.contains("is-open")?closeMenu():openMenu());
+menuLinks.forEach(a=>a.addEventListener("click",closeMenu));addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 $$("[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
+
+const form=$("#enquiryForm"),status=$("#formStatus");
+form?.addEventListener("submit",e=>{
+ e.preventDefault();let valid=true;
+ $$("input,select,textarea",form).forEach(field=>{
+  const error=$(".field-error",field.parentElement);field.removeAttribute("aria-invalid");
+  if(error)error.textContent="";
+  if(!field.checkValidity()){valid=false;field.setAttribute("aria-invalid","true");if(error)error.textContent=field.validationMessage||"Please check this field."}
+ });
+ if(!valid){status.textContent="Please correct the highlighted fields and try again.";status.className="form-status is-error";const first=$('[aria-invalid="true"]',form);first?.focus();return}
+ status.textContent="Your enquiry details are valid. Form delivery is not connected yet, so nothing has been sent. Confirm the destination to enable submission.";
+ status.className="form-status is-ready";
+});
+$$("input,select,textarea",form||document).forEach(field=>field.addEventListener("input",()=>{if(field.checkValidity()){field.removeAttribute("aria-invalid");const error=$(".field-error",field.parentElement);if(error)error.textContent=""}}));
+
+if(window.gsap&&window.ScrollTrigger){
+ gsap.registerPlugin(ScrollTrigger);
+ const mm=gsap.matchMedia();
+ mm.add("(prefers-reduced-motion: no-preference)",()=>{
+  const intro=gsap.timeline({defaults:{ease:"power3.out"}});
+  intro.from(".hero-line > span",{yPercent:110,duration:1,stagger:.12,delay:.12});
+  intro.to(".hero-button",{autoAlpha:1,y:0,duration:.65},"-=.32");
+  gsap.to(".hero-image",{scale:1,scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to(".manifesto-word",{opacity:1,stagger:.1,ease:"none",scrollTrigger:{trigger:".manifesto",start:"top 78%",end:"bottom 38%",scrub:true}});
+  gsap.utils.toArray(".service-panel").forEach((panel)=>{
+   const img=$(".service-visual img",panel);
+   gsap.to(img,{scale:1,scrollTrigger:{trigger:panel,start:"top bottom",end:"bottom top",scrub:true}});
+  });
+  gsap.from(".about-reasons article",{y:24,autoAlpha:0,duration:.65,stagger:.12,ease:"power3.out",scrollTrigger:{trigger:".about-reasons",start:"top 82%"}});
+  gsap.utils.toArray(".figure strong").forEach(el=>{
+   const raw=el.getAttribute("data-count");
+   if(raw&&Number.isFinite(Number(raw))){const target=Number(raw),obj={value:0};gsap.to(obj,{value:target,duration:2,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 88%",once:true},onUpdate:()=>{el.textContent=Math.round(obj.value).toLocaleString()}})}
+   else gsap.from(el,{y:16,autoAlpha:0,duration:.7,scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+  });
+  gsap.utils.toArray(".process-icon path").forEach(path=>gsap.to(path,{strokeDashoffset:0,duration:1.4,ease:"power2.out",scrollTrigger:{trigger:path,start:"top 88%",once:true}}));
+  gsap.utils.toArray(".project-card").forEach(card=>gsap.from(card,{y:28,autoAlpha:0,duration:.7,scrollTrigger:{trigger:card,start:"top 88%",once:true}}));
+  return()=>{ScrollTrigger.getAll().forEach(t=>t.kill())};
+ });
+ mm.add("(max-width: 700px)",()=>{gsap.set(".service-panel",{clearProps:"position,top,minHeight"});});
+}
 })();
