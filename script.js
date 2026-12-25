@@ -28,7 +28,13 @@ form?.addEventListener("submit",e=>{
   if(!field.checkValidity()){valid=false;field.setAttribute("aria-invalid","true");if(error)error.textContent=field.validationMessage||"Please check this field."}
  });
  if(!valid){status.textContent="Please correct the highlighted fields and try again.";status.className="form-status is-error";const first=$('[aria-invalid="true"]',form);first?.focus();return}
- status.textContent="Your enquiry details are valid. Form delivery is not connected yet, so nothing has been sent. Confirm the destination to enable submission.";
+ const data=Object.fromEntries(new FormData(form).entries());
+ const message=["Rajmudra Enterprises — Website Enquiry","Name: "+data.name,"Phone: "+data.phone,"Email: "+data.email,"Service: "+data.service,"Message: "+data.message].join("\\n");
+ const whatsapp="https://wa.me/919930899853?text="+encodeURIComponent(message);
+ const email="mailto:info@rajmudraent.com?subject="+encodeURIComponent("Website enquiry — "+data.name)+"&body="+encodeURIComponent(message);
+ window.open(whatsapp,"_blank","noopener,noreferrer");
+ window.location.href=email;
+ status.textContent="Your enquiry is prepared for both WhatsApp and email. Please press Send in each app to deliver it.";
  status.className="form-status is-ready";
 });
 $$("input,select,textarea",form||document).forEach(field=>field.addEventListener("input",()=>{if(field.checkValidity()){field.removeAttribute("aria-invalid");const error=$(".field-error",field.parentElement);if(error)error.textContent=""}}));
@@ -49,7 +55,7 @@ if(window.gsap&&window.ScrollTrigger){
   gsap.from(".about-reasons article",{y:24,autoAlpha:0,duration:.65,stagger:.12,ease:"power3.out",scrollTrigger:{trigger:".about-reasons",start:"top 82%"}});
   gsap.utils.toArray(".figure strong").forEach(el=>{
    const raw=el.getAttribute("data-count");
-   if(raw&&Number.isFinite(Number(raw))){const target=Number(raw),obj={value:0};gsap.to(obj,{value:target,duration:2,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 88%",once:true},onUpdate:()=>{el.textContent=Math.round(obj.value).toLocaleString()}})}
+   if(raw&&Number.isFinite(Number(raw))){const target=Number(raw),obj={value:0};gsap.to(obj,{value:target,duration:2,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 88%",once:true},onUpdate:()=>{el.textContent=Math.round(obj.value).toLocaleString()+el.getAttribute("data-suffix")}})}
    else gsap.from(el,{y:16,autoAlpha:0,duration:.7,scrollTrigger:{trigger:el,start:"top 88%",once:true}});
   });
   gsap.utils.toArray(".process-icon path").forEach(path=>gsap.to(path,{strokeDashoffset:0,duration:1.4,ease:"power2.out",scrollTrigger:{trigger:path,start:"top 88%",once:true}}));
