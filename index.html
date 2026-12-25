@@ -189,10 +189,8 @@
 
     <!-- Main stylesheet -->
 
-    <link
-        rel="stylesheet"
-        href="styles.css"
-    >
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="magic-ui.css">
 
     <!-- =====================================================
          STRUCTURED DATA
@@ -352,6 +350,8 @@
                     Products
                 </a>
 
+                <a href="#gallery">Gallery</a>
+
                 <a href="#approach">
                     Approach
                 </a>
@@ -432,6 +432,8 @@
             <a href="#products">
                 Products
             </a>
+
+            <a href="#gallery">Gallery</a>
 
             <a href="#approach">
                 Approach
@@ -1706,6 +1708,46 @@
         </section>
 
 
+        <!-- VISUAL GALLERY -->
+        <section class="section visual-gallery" id="gallery" aria-labelledby="gallery-title">
+            <div class="gallery-haikei" aria-hidden="true"></div>
+            <div class="container">
+                <div class="section-intro-grid">
+                    <div>
+                        <span class="section-number">06 / In the field</span>
+                        <h2 class="section-title" id="gallery-title">Technology, <span>in focus.</span></h2>
+                    </div>
+                    <p class="section-description">A closer look at the infrastructure, surveillance and workplace systems behind dependable operations.</p>
+                </div>
+                <div class="gallery-grid">
+                    <a class="gallery-item gallery-item-large" href="hero-it.webp" target="_blank" rel="noreferrer">
+                        <img src="hero-it.webp" alt="IT infrastructure and workplace technology" loading="lazy">
+                        <span class="gallery-caption"><b>01 / Infrastructure</b><strong>IT that keeps work moving</strong></span>
+                    </a>
+                    <a class="gallery-item" href="cctv.webp" target="_blank" rel="noreferrer">
+                        <img src="cctv.webp" alt="CCTV surveillance system" loading="lazy">
+                        <span class="gallery-caption"><b>02 / Surveillance</b><strong>Always-on visibility</strong></span>
+                    </a>
+                    <a class="gallery-item" href="control-room.webp" target="_blank" rel="noreferrer">
+                        <img src="control-room.webp" alt="Security monitoring control room" loading="lazy">
+                        <span class="gallery-caption"><b>03 / Monitoring</b><strong>Control room solutions</strong></span>
+                    </a>
+                    <a class="gallery-item" href="access-fire-system.webp" target="_blank" rel="noreferrer">
+                        <img src="access-fire-system.webp" alt="Access control and fire safety systems" loading="lazy">
+                        <span class="gallery-caption"><b>04 / Safety</b><strong>Smarter access and protection</strong></span>
+                    </a>
+                    <a class="gallery-item" href="it-hardware.webp" target="_blank" rel="noreferrer">
+                        <img src="it-hardware.webp" alt="Business IT hardware" loading="lazy">
+                        <span class="gallery-caption"><b>05 / Hardware</b><strong>Built for business</strong></span>
+                    </a>
+                    <a class="gallery-item" href="fire-alarm.jpeg" target="_blank" rel="noreferrer">
+                        <img src="fire-alarm.jpeg" alt="Fire alarm and detection equipment" loading="lazy">
+                        <span class="gallery-caption"><b>06 / Life safety</b><strong>Early warning systems</strong></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <!-- =================================================
              PROJECTS
              ================================================= -->
@@ -2600,6 +2642,7 @@
          ===================================================== -->
 
     <script src="script.js"></script>
+    <script src="magic-ui.js" defer></script>
 
 </body>
 
