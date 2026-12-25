@@ -38,3 +38,55 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}body{background:var(--ink);
 .payment-card .payment-note{font-size:11px}
 @media(max-width:900px){.payment-grid{grid-template-columns:1fr}.payment-heading{grid-template-columns:1fr;gap:18px}}
 @media(max-width:620px){.payment-card{grid-template-columns:1fr;gap:18px;padding:24px 20px}.payment-card h3{font-size:clamp(19px,6vw,26px)}}
+
+
+/* CINEMATIC OPENINGS + EDITORIAL MOTION */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-inout:cubic-bezier(.76,0,.24,1)}
+body{opacity:1}
+body.page-entering main{animation:pageArrive .9s var(--ease-out) both}
+@keyframes pageArrive{from{opacity:.55;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.site-intro{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:#10100f;overflow:hidden;transition:opacity .8s var(--ease-inout),visibility .8s}
+.site-intro:before,.site-intro:after{content:"";position:absolute;top:0;bottom:0;width:51%;background:#e9e5dc;transform:scaleY(1);transition:transform 1s var(--ease-inout);z-index:0}
+.site-intro:before{left:0;transform-origin:top}.site-intro:after{right:0;transform-origin:bottom}
+.site-intro.is-opening:before{transform:scaleY(0)}.site-intro.is-opening:after{transform:scaleY(0)}
+.site-intro.is-gone{opacity:0;visibility:hidden;pointer-events:none}
+.intro-core{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:18px;color:#10100f;transition:opacity .45s,transform .7s var(--ease-out)}
+.site-intro.is-opening .intro-core{opacity:0;transform:translateY(-16px)}
+.intro-core img{width:62px;height:62px;object-fit:contain;filter:brightness(.15)}
+.intro-wordmark{font:700 13px var(--display);letter-spacing:.24em;text-align:center}
+.intro-wordmark small{display:block;font:9px var(--mono);letter-spacing:.3em;margin-top:6px}
+.intro-caption{font:9px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#6c675f}
+.intro-rule{width:150px;height:1px;background:rgba(16,16,15,.18);overflow:hidden}
+.intro-rule:after{content:"";display:block;width:100%;height:100%;background:#e66d42;transform:scaleX(0);transform-origin:left;animation:introLoad 1.05s .15s var(--ease-out) forwards}
+@keyframes introLoad{to{transform:scaleX(1)}}
+.page-curtain{position:fixed;inset:0;z-index:2500;pointer-events:none;transform:scaleY(0);transform-origin:bottom;background:#e9e5dc}
+.page-curtain.is-active{pointer-events:auto;transform:scaleY(1);transform-origin:top;transition:transform .65s var(--ease-inout)}
+.page-curtain.is-active:after{content:"RAJMUDRA / ENTERPRISES";position:absolute;left:8vw;bottom:8vh;color:#10100f;font:10px var(--mono);letter-spacing:.2em}
+.hero-image,.page-hero-image,.statement-image,.coverage-image{will-change:transform;animation:heroImageIn 1.8s var(--ease-out) both}
+@keyframes heroImageIn{from{transform:scale(1.12);filter:saturate(.25) blur(4px)}to{transform:scale(1.035);filter:saturate(.62) blur(0)}}
+.hero h1,.page-hero h1,.contact-page-hero h1{animation:titleReveal 1.05s .2s var(--ease-out) both}
+.hero-eyebrow,.hero-foot,.hero-bottomline,.page-hero-content>.section-kicker,.page-hero-content>p,.page-hero-bottom{animation:riseIn .9s .38s var(--ease-out) both}
+.hero-foot{animation-delay:.58s}.hero-bottomline{animation-delay:.72s}
+@keyframes titleReveal{from{opacity:0;transform:translateY(54px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.will-reveal{opacity:0;transform:translateY(34px) scale(.99);filter:blur(3px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out),filter .9s var(--ease-out)}
+.will-reveal.is-visible{opacity:1;transform:none;filter:none}
+.service-tile.will-reveal:nth-child(2),.approach-steps article.will-reveal:nth-child(2){transition-delay:.08s}
+.service-tile.will-reveal:nth-child(3),.approach-steps article.will-reveal:nth-child(3){transition-delay:.16s}
+.service-tile.will-reveal:nth-child(4),.approach-steps article.will-reveal:nth-child(4){transition-delay:.24s}
+.service-tile{transition:border-color .45s,transform .7s var(--ease-out)}
+.service-tile:hover{border-color:rgba(230,109,66,.55);transform:translateY(-5px)}
+.service-tile>img{transition:transform 1.2s var(--ease-out),filter .8s}
+.service-tile:hover>img{transform:scale(1.09);filter:saturate(.9)}
+.detail-visual img{transition:transform 1.2s var(--ease-out),filter .8s}
+.detail-visual:hover img{transform:scale(1.045);filter:saturate(.85)}
+.text-link,.light-link,.contact-pill,.payment-action{transition:color .3s,background .3s,border-color .3s,transform .3s}
+.text-link:hover,.light-link:hover{transform:translateX(5px)}
+.network-art span{animation:networkPulse 3.2s ease-in-out infinite alternate}
+.network-art span:nth-child(2){animation-delay:.6s}.network-art span:nth-child(3){animation-delay:1.1s}.network-art span:nth-child(4){animation-delay:1.6s}
+@keyframes networkPulse{from{box-shadow:0 0 0 rgba(230,109,66,0)}to{box-shadow:0 0 24px rgba(230,109,66,.65);transform:scale(1.25)}}
+.access-ring:after{animation:ringRotate 24s linear infinite}
+@keyframes ringRotate{to{transform:rotate(360deg)}}
+.ticker-track:hover{animation-play-state:paused}
+@media(max-width:620px){.site-intro:before,.site-intro:after{width:50%}.intro-core img{width:52px;height:52px}.page-curtain.is-active:after{left:6vw;bottom:6vh}}
+@media(prefers-reduced-motion:reduce){.site-intro,.site-intro:before,.site-intro:after,.intro-core,.page-curtain,.hero-image,.page-hero-image,.statement-image,.coverage-image,.hero h1,.page-hero h1,.contact-page-hero h1,.hero-eyebrow,.hero-foot,.hero-bottomline,.will-reveal,.network-art span,.access-ring:after,body.page-entering main{animation:none!important;transition:none!important;filter:none!important;transform:none!important;clip-path:none!important}.site-intro{display:none}}
