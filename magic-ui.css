@@ -39,3 +39,79 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 @media(max-width:900px){.gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.gallery-item-large{grid-row:span 1;grid-column:span 2}}
 @media(max-width:560px){.gallery-grid{grid-template-columns:1fr;grid-auto-rows:230px}.gallery-item-large{grid-column:auto}.live-palette{right:12px;bottom:12px}.gallery-caption{left:17px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){.gallery-item img,.button::before{transition:none!important}}
+
+
+/* =========================================================
+   RAJMUDRA THEME STUDIO — dark, light and live brand accents
+   ========================================================= */
+:root {
+  --live-hue: 350;
+  --live-accent: hsl(var(--live-hue) 72% 48%);
+  --live-accent-strong: hsl(var(--live-hue) 76% 40%);
+  --live-glow: hsl(var(--live-hue) 78% 52% / .22);
+  --live-accent-soft: hsl(var(--live-hue) 72% 52% / .11);
+}
+html[data-accent="crimson"] { --live-hue: 350; }
+html[data-accent="gold"] { --live-hue: 42; }
+html[data-accent="blue"] { --live-hue: 211; }
+html[data-accent="violet"] { --live-hue: 270; }
+html[data-accent="emerald"] { --live-hue: 153; }
+
+.desktop-nav a:hover, .desktop-nav a.active,
+.desktop-nav a[aria-current="location"],
+.solution-link:hover, .contact-detail a:hover,
+.site-footer a:hover { color: var(--live-accent) !important; }
+.desktop-nav a::after { background: var(--live-accent) !important; }
+.theme-toggle:hover, .live-palette:hover,
+.gallery-item:focus-visible { border-color: var(--live-accent) !important; }
+.button-light, .header-cta, .mobile-nav-cta {
+  background: linear-gradient(115deg,var(--live-accent-strong),var(--live-accent)) !important;
+}
+.button-outline:hover { border-color: var(--live-accent) !important; color: var(--live-accent) !important; }
+.section-title span, .hero-title span, .approach-title span, .contact-title span {
+  background-image: linear-gradient(105deg,var(--live-accent-strong),var(--live-accent),hsl(var(--live-hue) 82% 68%));
+}
+.trust-icon, .small-label, .section-number, .solution-number,
+.project-copy > span, .product-content > span { color: var(--live-accent) !important; }
+.solution-card::after,.service-card::after,.project-card::after,
+.about-card::after,.product-card::after,.payment-card::after,
+.testimonial-card::after { background: linear-gradient(135deg,var(--live-accent),transparent 38%,rgba(255,255,255,.12) 68%,transparent); }
+html[data-theme="light"] .hero-title span,
+html[data-theme="light"] .section-title span,
+html[data-theme="light"] .about-copy .section-title span,
+html[data-theme="light"] .approach-title span,
+html[data-theme="light"] .contact-title span { color: var(--live-accent-strong); }
+
+.theme-studio { position:fixed; right:22px; bottom:22px; z-index:1200; font-family:var(--font-body); }
+.theme-studio-trigger {
+  display:flex; align-items:center; gap:10px; min-height:48px; padding:0 16px;
+  border:1px solid var(--border-light); border-radius:999px; color:var(--text);
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  box-shadow:0 12px 38px rgba(0,0,0,.24); backdrop-filter:blur(20px);
+  cursor:pointer; font:600 12px var(--font-body); transition:transform .2s,border-color .2s;
+}
+.theme-studio-trigger:hover { transform:translateY(-2px); border-color:var(--live-accent); }
+.theme-studio-dot { width:12px; height:12px; border-radius:50%; background:var(--live-accent); box-shadow:0 0 14px var(--live-accent); }
+.theme-studio-panel {
+  position:absolute; right:0; bottom:60px; width:min(310px,calc(100vw - 28px));
+  padding:18px; border:1px solid var(--border-light); border-radius:20px;
+  color:var(--text); background:color-mix(in srgb,var(--surface) 94%,transparent);
+  box-shadow:0 22px 70px rgba(0,0,0,.32); backdrop-filter:blur(24px);
+  opacity:0; visibility:hidden; transform:translateY(8px) scale(.98);
+  transform-origin:bottom right; transition:opacity .2s,transform .2s,visibility .2s;
+}
+.theme-studio.open .theme-studio-panel { opacity:1; visibility:visible; transform:translateY(0) scale(1); }
+.theme-studio-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:15px; }
+.theme-studio-heading strong { font:600 15px var(--font-display); }
+.theme-studio-close { width:30px;height:30px;border:1px solid var(--border);border-radius:50%;background:transparent;color:inherit;cursor:pointer;font-size:18px; }
+.theme-studio-label { display:block; margin:14px 0 9px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+.theme-studio-modes { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+.theme-studio-mode { min-height:37px; border:1px solid var(--border);border-radius:10px;background:transparent;color:inherit;cursor:pointer;font:600 11px var(--font-body); }
+.theme-studio-mode[aria-pressed="true"] { border-color:var(--live-accent); background:var(--live-accent-soft); color:var(--live-accent); }
+.theme-studio-colors { display:grid;grid-template-columns:repeat(5,1fr);gap:8px; }
+.theme-studio-color { display:grid;justify-items:center;gap:6px;padding:7px 2px;border:1px solid transparent;border-radius:11px;background:transparent;color:inherit;cursor:pointer;font:500 9px var(--font-body); }
+.theme-studio-color[aria-pressed="true"] { border-color:var(--live-accent);background:var(--live-accent-soft); }
+.theme-studio-swatch { width:23px;height:23px;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 3px color-mix(in srgb,var(--swatch) 18%,transparent); }
+.theme-studio button:focus-visible { outline:2px solid var(--live-accent);outline-offset:3px; }
+@media(max-width:560px) { .theme-studio{right:12px;bottom:12px}.theme-studio-trigger{min-height:44px;padding:0 13px}.theme-studio-panel{bottom:54px} }
+@media(prefers-reduced-motion:reduce) { .theme-studio-trigger,.theme-studio-panel{transition:none!important} }
