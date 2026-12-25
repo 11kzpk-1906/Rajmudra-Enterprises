@@ -53,10 +53,11 @@
   };
 
   // The header's compact toggle remains available; the studio adds System + accent presets.
-  document.querySelectorAll(".theme-toggle").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll(".theme-toggle").forEach(btn => btn.addEventListener("click", event => {
+    event.stopImmediatePropagation();
     mode = root.dataset.theme === "light" ? "dark" : "light";
     applyTheme();
-  }));
+  }, true));
   systemPreference.addEventListener?.("change", () => { if (mode === "system") applyTheme(false); });
 
   const studio = document.createElement("aside");
