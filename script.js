@@ -17,7 +17,7 @@ const closeMenu=()=>{toggle?.classList.remove("is-open");toggle?.setAttribute("a
 const openMenu=()=>{toggle?.classList.add("is-open");toggle?.setAttribute("aria-expanded","true");toggle?.setAttribute("aria-label","Close menu");menu?.classList.add("is-open");menu?.setAttribute("aria-hidden","false");document.body.classList.add("menu-open");if(window.gsap&&!reduce)gsap.fromTo(menuLinks,{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.55,stagger:.08,ease:"power3.out",overwrite:true});else menuLinks.forEach(a=>{a.style.opacity="1";a.style.transform="none"})};
 toggle?.addEventListener("click",()=>menu?.classList.contains("is-open")?closeMenu():openMenu());
 menuLinks.forEach(a=>a.addEventListener("click",closeMenu));addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
-$$("[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
+$$("#[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
 
 const form=$("#enquiryForm"),status=$("#formStatus");
 form?.addEventListener("submit",e=>{
@@ -28,7 +28,37 @@ form?.addEventListener("submit",e=>{
   if(!field.checkValidity()){valid=false;field.setAttribute("aria-invalid","true");if(error)error.textContent=field.validationMessage||"Please check this field."}
  });
  if(!valid){status.textContent="Please correct the highlighted fields and try again.";status.className="form-status is-error";const first=$('[aria-invalid="true"]',form);first?.focus();return}
- status.textContent="Your enquiry details are valid. Form delivery is not connected yet, so nothing has been sent. Confirm the destination to enable submission.";
+ const data=new FormData(form);
+ const name=String(data.get("name")||"").trim();
+ const phone=String(data.get("phone")||"").trim();
+ const email=String(data.get("email")||"").trim();
+ const service=String(data.get("service")||"").trim();
+ const message=String(data.get("message")||"").trim();
+ const body=[
+  "New project enquiry — Rajmudra Enterprises",
+  "",
+  "Name: "+name,
+  "Phone: "+phone,
+  "Email: "+email,
+  "Service: "+service,
+  "",
+  "Message:",
+  message
+ ].join("\n");
+ const whatsappUrl="https://wa.me/919930899853?text="+encodeURIComponent(body);
+ const emailUrl="mailto:info@rajmudraent.com?subject="+encodeURIComponent("Website enquiry — "+name)+"&body="+encodeURIComponent(body);
+ status.replaceChildren();
+ const intro=document.createElement("span");
+ intro.textContent="Your enquiry is ready. Please send it through both channels:";
+ const links=document.createElement("div");
+ links.className="delivery-links";
+ const whatsapp=document.createElement("a");
+ whatsapp.href=whatsappUrl;whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";
+ whatsapp.textContent="SEND VIA WHATSAPP ↗";
+ const emailLink=document.createElement("a");
+ emailLink.href=emailUrl;emailLink.textContent="SEND VIA EMAIL ↗";
+ links.append(whatsapp,emailLink);
+ status.append(intro,links);
  status.className="form-status is-ready";
 });
 $$("input,select,textarea",form||document).forEach(field=>field.addEventListener("input",()=>{if(field.checkValidity()){field.removeAttribute("aria-invalid");const error=$(".field-error",field.parentElement);if(error)error.textContent=""}}));
