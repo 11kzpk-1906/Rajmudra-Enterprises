@@ -407,3 +407,8 @@ html.show-loader .new-home{overflow:hidden}
 .new-home .skip-link:focus{transform:translateY(0)}
 .new-home.menu-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Enquiry delivery actions */
+.new-home .delivery-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.new-home .delivery-links a{display:inline-flex;align-items:center;min-height:38px;padding:9px 12px;background:var(--forest);color:var(--paper);font-size:.62rem;font-weight:800;letter-spacing:.06em}
+.new-home .delivery-links a:hover{background:#2c4739}
