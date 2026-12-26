@@ -34,18 +34,18 @@ body.loader-active{overflow:hidden}
 /* The script adds these classes only when motion is enabled. */
 .js-motion .hero-line{display:block;overflow:hidden;padding-bottom:.08em}
 .js-motion .hero-line>span{display:block;transform:translate3d(0,112%,0);transition:transform 1s cubic-bezier(.2,.75,.25,1)}
-.js-motion.motion-ready .hero-line>span{transform:translate3d(0,0,0)}
-.js-motion.motion-ready .hero-line:nth-child(2)>span{transition-delay:.12s}
-.js-motion.motion-ready .hero-line:nth-child(3)>span{transition-delay:.24s}
+.js-motion .motion-ready .hero-line>span{transform:translate3d(0,0,0)}
+.js-motion .motion-ready .hero-line:nth-child(2)>span{transition-delay:.12s}
+.js-motion .motion-ready .hero-line:nth-child(3)>span{transition-delay:.24s}
 .js-motion .hero .eyebrow,.js-motion .hero-bottom,.js-motion .hero-meta{
   opacity:0;transform:translateY(14px);
   transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.25,1)
 }
-.js-motion.motion-ready .hero .eyebrow,.js-motion.motion-ready .hero-bottom,.js-motion.motion-ready .hero-meta{
+.js-motion .motion-ready .hero .eyebrow,.js-motion .motion-ready .hero-bottom,.js-motion .motion-ready .hero-meta{
   opacity:1;transform:translateY(0)
 }
-.js-motion.motion-ready .hero-bottom{transition-delay:.35s}
-.js-motion.motion-ready .hero-meta{transition-delay:.48s}
+.js-motion .motion-ready .hero-bottom{transition-delay:.35s}
+.js-motion .motion-ready .hero-meta{transition-delay:.48s}
 .js-motion .reveal{opacity:0;transform:translate3d(0,28px,0);transition:opacity .8s ease,transform .85s cubic-bezier(.2,.75,.25,1)}
 .js-motion .reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
 .js-motion .reveal-delay-1{transition-delay:.08s}
