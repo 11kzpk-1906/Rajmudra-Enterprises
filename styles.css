@@ -71,3 +71,10 @@ body.loader-active{overflow:hidden}
   .js-motion .service-card .service-image:after{display:none!important}
   .js-motion .hero-orb,.js-motion .round-link{animation:none!important}
 }
+
+/* Editorial refinements: statement, navigation and compact metric suffix */
+.statement h2{font:500 clamp(4rem,8vw,8rem)/1.05 var(--serif);letter-spacing:-.05em}
+.statement-caption{left:auto;right:7vw;max-width:32ch;text-align:right}
+.number-grid strong i{font:500 1rem/1.2 var(--sans);font-style:normal;letter-spacing:.015em;vertical-align:baseline}
+.nav-index{display:inline-block;margin-right:7px;color:#c47b72;font:500 9px/1 var(--sans);letter-spacing:.04em}
+@media(max-width:650px){.statement h2{font-size:clamp(3.8rem,13vw,5.4rem)}.statement-caption{left:auto;right:6vw;bottom:22px}}
