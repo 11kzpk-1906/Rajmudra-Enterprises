@@ -9,7 +9,7 @@ const revealObserver=!("IntersectionObserver" in window)?null:new IntersectionOb
 if(revealObserver)revealTargets.forEach(el=>revealObserver.observe(el));else revealTargets.forEach(el=>el.classList.add("is-visible"));
 const revealHero=()=>document.body.classList.add("motion-ready");
 let hasVisited=false;try{hasVisited=localStorage.getItem("rajmudra-intro-seen")==="1"}catch(_){}
-if(loader&&!reduceMotion&&!hasVisited){document.body.classList.add("loader-active");setTimeout(()=>{loader.classList.add("is-leaving");document.body.classList.remove("loader-active");revealHero();try{localStorage.setItem("rajmudra-intro-seen","1")}catch(_){}},1120)}else{loader?.remove();requestAnimationFrame(revealHero)}
+if(loader&&!reduceMotion&&!hasVisited){document.body.classList.add("loader-active");setTimeout(()=>{loader.classList.add("is-leaving");document.body.classList.remove("loader-active");revealHero();try{localStorage.setItem("rajmudra-intro-seen","1")}catch(_){}},620)}else{loader?.remove();requestAnimationFrame(revealHero)}
 const stats=$(".count-value");
 if(!reduceMotion&&"IntersectionObserver" in window&&stats.length){const countObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target,target=Number(el.dataset.count)||0,start=performance.now(),duration=1450;const tick=now=>{const t=Math.min((now-start)/duration,1),ease=1-Math.pow(1-t,4);el.textContent=Math.round(target*ease).toLocaleString("en-IN");if(t<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);countObserver.unobserve(el)}),{threshold:.7});stats.forEach(el=>countObserver.observe(el))}
 const parallaxImages=$(".about-image img,.service-large .service-image img");
