@@ -1,5 +1,4 @@
-(() => {
-"use strict";
+(()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const loader=$("#siteLoader");
@@ -62,30 +61,4 @@ form?.addEventListener("submit",e=>{
  status.className="form-status is-ready";
 });
 $$("input,select,textarea",form||document).forEach(field=>field.addEventListener("input",()=>{if(field.checkValidity()){field.removeAttribute("aria-invalid");const error=$(".field-error",field.parentElement);if(error)error.textContent=""}}));
-
-if(window.gsap&&window.ScrollTrigger){
- gsap.registerPlugin(ScrollTrigger);
- const mm=gsap.matchMedia();
- mm.add("(prefers-reduced-motion: no-preference)",()=>{
-  const intro=gsap.timeline({defaults:{ease:"power3.out"}});
-  intro.from(".hero-line > span",{yPercent:110,duration:1,stagger:.12,delay:.12});
-  intro.to(".hero-button",{autoAlpha:1,y:0,duration:.65},"-=.32");
-  gsap.to(".hero-image",{scale:1,scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
-  gsap.to(".manifesto-word",{opacity:1,stagger:.1,ease:"none",scrollTrigger:{trigger:".manifesto",start:"top 78%",end:"bottom 38%",scrub:true}});
-  gsap.utils.toArray(".service-panel").forEach((panel)=>{
-   const img=$(".service-visual img",panel);
-   gsap.to(img,{scale:1,scrollTrigger:{trigger:panel,start:"top bottom",end:"bottom top",scrub:true}});
-  });
-  gsap.from(".about-reasons article",{y:24,autoAlpha:0,duration:.65,stagger:.12,ease:"power3.out",scrollTrigger:{trigger:".about-reasons",start:"top 82%"}});
-  gsap.utils.toArray(".figure strong").forEach(el=>{
-   const raw=el.getAttribute("data-count");
-   if(raw&&Number.isFinite(Number(raw))){const target=Number(raw),obj={value:0};gsap.to(obj,{value:target,duration:2,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 88%",once:true},onUpdate:()=>{el.textContent=Math.round(obj.value).toLocaleString()}})}
-   else gsap.from(el,{y:16,autoAlpha:0,duration:.7,scrollTrigger:{trigger:el,start:"top 88%",once:true}});
-  });
-  gsap.utils.toArray(".process-icon path").forEach(path=>gsap.to(path,{strokeDashoffset:0,duration:1.4,ease:"power2.out",scrollTrigger:{trigger:path,start:"top 88%",once:true}}));
-  gsap.utils.toArray(".project-card").forEach(card=>gsap.from(card,{y:28,autoAlpha:0,duration:.7,scrollTrigger:{trigger:card,start:"top 88%",once:true}}));
-  return()=>{ScrollTrigger.getAll().forEach(t=>t.kill())};
- });
- mm.add("(max-width: 700px)",()=>{gsap.set(".service-panel",{clearProps:"position,top,minHeight"});});
-}
 })();
