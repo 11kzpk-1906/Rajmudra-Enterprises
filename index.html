@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="rajmudra-mark.png" fetchpriority="high"><link rel="stylesheet" href="styles.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rajmudra Enterprises — Technology, Thoughtfully Connected">
 <meta property="og:description" content="Connected workplaces. Secure businesses. Practical technology infrastructure.">
@@ -22,6 +22,7 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" id="progress"></div>
+<div class="intro-loader" id="introLoader" aria-hidden="true"><div class="loader-core"><img src="rajmudra-mark.png" alt=""><span class="loader-rule"></span></div><span class="loader-index">RAJMUDRA <b>—</b> 001</span></div>
 <header class="header" id="header">
   <a class="brand" href="#home" aria-label="Rajmudra Enterprises home"><img src="rajmudra-mark.png" alt=""><span>RAJMUDRA<small>ENTERPRISES</small></span></a>
   <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Open navigation"><i></i><i></i></button>
@@ -35,7 +36,7 @@
   <div class="hero-grid" aria-hidden="true"></div><div class="hero-orb" aria-hidden="true"></div>
   <div class="hero-inner">
     <p class="eyebrow"><span></span> TECHNOLOGY · CONNECTIVITY · SECURITY</p>
-    <h1>Business<br>infrastructure,<br><em>beautifully considered.</em></h1>
+    <h1 aria-label="Business infrastructure, beautifully considered."><span class="hero-line"><span>Business</span></span><span class="hero-line"><span>infrastructure,</span></span><span class="hero-line hero-line-accent"><em>beautifully considered.</em></span></h1>
     <div class="hero-bottom">
       <p>Connected workplaces. Secure businesses. We bring the essential systems behind modern operations together.</p>
       <a class="round-link" href="#intro" aria-label="Discover Rajmudra">↓</a>
@@ -82,7 +83,7 @@
  <div class="wrap">
   <div class="section-label"><span>04 / EXPERIENCE IN NUMBERS</span><span>RAJMUDRA BUSINESS FIGURES</span></div>
   <div class="numbers-heading"><h2>Experience you can<br><em>build on.</em></h2><p>Practical experience. Meaningful relationships. A commitment to doing the work well.</p></div>
-  <div class="number-grid"><article><strong>6<span>+</span></strong><small>YEARS OF EXPERIENCE</small></article><article><strong>100<span>+</span></strong><small>PROJECTS</small></article><article><strong>225<span>+</span></strong><small>CLIENTS</small></article><article><strong>24 <i>hrs</i></strong><small>RESPONSE COMMITMENT</small></article></div>
+  <div class="number-grid"><article><strong><span class="count-value" data-count="6">6</span><span>+</span></strong><small>YEARS OF EXPERIENCE</small></article><article><strong><span class="count-value" data-count="100">100</span><span>+</span></strong><small>PROJECTS</small></article><article><strong><span class="count-value" data-count="225">225</span><span>+</span></strong><small>CLIENTS</small></article><article><strong><span class="count-value" data-count="24">24</span> <i>hrs</i></strong><small>RESPONSE COMMITMENT</small></article></div>
  </div>
 </section>
 <section class="about section" id="about">
