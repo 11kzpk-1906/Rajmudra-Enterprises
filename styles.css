@@ -11,3 +11,63 @@ body.loader-active{overflow:hidden}
 .service-large .service-image{height:clamp(250px,31vw,430px)}
 @media(max-width:900px){.service-large .service-image{height:310px}}
 @media(max-width:650px){.service-large .service-image{height:270px}}
+
+
+/* Emergency repair: intro loader and editorial reveal states */
+.intro-loader{
+  position:fixed;inset:0;z-index:3000;display:none;place-items:center;
+  overflow:hidden;background:#171715;color:#faf9f5;
+  opacity:1;visibility:visible;transform:translate3d(0,0,0);
+  transition:transform .82s cubic-bezier(.77,0,.175,1),opacity .55s ease,visibility .82s;
+  pointer-events:none;
+}
+.js-motion .intro-loader{display:grid}
+.intro-loader .loader-core{display:flex;flex-direction:column;align-items:center;gap:24px}
+.intro-loader .loader-core img{display:block;width:clamp(54px,7vw,82px);height:clamp(54px,7vw,82px);object-fit:contain}
+.intro-loader .loader-rule{display:block;width:46px;height:1px;background:#a72e2a;transform:scaleX(.25);transform-origin:center;animation:loader-rule-in .7s .12s ease forwards}
+.intro-loader .loader-index{position:absolute;bottom:30px;left:0;right:0;text-align:center;color:rgba(250,249,245,.48);font:9px/1 var(--sans);letter-spacing:.2em}
+.intro-loader .loader-index b{color:#b65b52;font-weight:500}
+.intro-loader.is-leaving{opacity:0;visibility:hidden;transform:translate3d(0,-102%,0)}
+body.loader-active{overflow:hidden}
+@keyframes loader-rule-in{to{transform:scaleX(1)}}
+
+/* The script adds these classes only when motion is enabled. */
+.js-motion .hero-line{display:block;overflow:hidden;padding-bottom:.08em}
+.js-motion .hero-line>span{display:block;transform:translate3d(0,112%,0);transition:transform 1s cubic-bezier(.2,.75,.25,1)}
+.js-motion.motion-ready .hero-line>span{transform:translate3d(0,0,0)}
+.js-motion.motion-ready .hero-line:nth-child(2)>span{transition-delay:.12s}
+.js-motion.motion-ready .hero-line:nth-child(3)>span{transition-delay:.24s}
+.js-motion .hero .eyebrow,.js-motion .hero-bottom,.js-motion .hero-meta{
+  opacity:0;transform:translateY(14px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.25,1)
+}
+.js-motion.motion-ready .hero .eyebrow,.js-motion.motion-ready .hero-bottom,.js-motion.motion-ready .hero-meta{
+  opacity:1;transform:translateY(0)
+}
+.js-motion.motion-ready .hero-bottom{transition-delay:.35s}
+.js-motion.motion-ready .hero-meta{transition-delay:.48s}
+.js-motion .reveal{opacity:0;transform:translate3d(0,28px,0);transition:opacity .8s ease,transform .85s cubic-bezier(.2,.75,.25,1)}
+.js-motion .reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.js-motion .reveal-delay-1{transition-delay:.08s}
+.js-motion .reveal-delay-2{transition-delay:.16s}
+.js-motion .reveal-delay-3{transition-delay:.24s}
+.js-motion .service-image{position:relative;clip-path:inset(0 0 0 0)}
+.js-motion .service-card .service-image:after{
+  content:"";position:absolute;inset:0;background:#24231f;
+  transform:scaleY(1);transform-origin:bottom;
+  transition:transform .95s cubic-bezier(.77,0,.175,1)
+}
+.js-motion .service-card.is-visible .service-image:after{transform:scaleY(0)}
+.js-motion .service-card .service-image img{transform:scale(1.035);transition:transform 1.2s cubic-bezier(.2,.75,.25,1),filter .6s}
+.js-motion .service-card.is-visible .service-image img{transform:scale(1)}
+.js-motion .hero-orb{animation:orb-drift 24s ease-in-out infinite alternate}
+.js-motion .round-link{animation:arrow-drift 3.2s ease-in-out infinite}
+@keyframes orb-drift{to{transform:translate3d(-2.5%,2%,0) rotate(5deg)}}
+@keyframes arrow-drift{0%,100%{translate:0 0}50%{translate:0 6px}}
+@media(prefers-reduced-motion:reduce){
+  .intro-loader,.intro-loader *{animation:none!important;transition:none!important}
+  .js-motion .hero-line>span,.js-motion .hero .eyebrow,.js-motion .hero-bottom,.js-motion .hero-meta,
+  .js-motion .reveal{opacity:1!important;transform:none!important;translate:none!important}
+  .js-motion .service-card .service-image:after{display:none!important}
+  .js-motion .hero-orb,.js-motion .round-link{animation:none!important}
+}
