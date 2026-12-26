@@ -1,6 +1,19 @@
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const header=$("#header"),progress=$("#progress"),toggle=$("#menuToggle"),nav=$("#nav");
+const header=$("#header"),progress=$("#progress"),toggle=$("#menuToggle"),nav=$("#nav"),loader=$("#introLoader");
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js-motion");
+const revealTargets=$$(".section-heading h2,.intro-grid h2,.approach-grid>div:first-child h2,.numbers-heading h2,.about-copy h2,.contact-copy h2,.principles article,.steps article,.service-card,.statement-content,.about-image,.number-grid article,.section-label");
+revealTargets.forEach((el,i)=>{el.classList.add("reveal");if(el.matches(".principles article,.steps article,.number-grid article"))el.classList.add("reveal-delay-"+((i%3)+1))});
+const revealObserver=!("IntersectionObserver" in window)?null:new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.14,rootMargin:"0px 0px -7% 0px"});
+if(revealObserver)revealTargets.forEach(el=>revealObserver.observe(el));else revealTargets.forEach(el=>el.classList.add("is-visible"));
+const revealHero=()=>document.body.classList.add("motion-ready");
+let hasVisited=false;try{hasVisited=localStorage.getItem("rajmudra-intro-seen")==="1"}catch(_){}
+if(loader&&!reduceMotion&&!hasVisited){document.body.classList.add("loader-active");setTimeout(()=>{loader.classList.add("is-leaving");document.body.classList.remove("loader-active");revealHero();try{localStorage.setItem("rajmudra-intro-seen","1")}catch(_){}},620)}else{loader?.remove();requestAnimationFrame(revealHero)}
+const stats=$$(".count-value");
+if(!reduceMotion&&"IntersectionObserver" in window&&stats.length){const countObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target,target=Number(el.dataset.count)||0,start=performance.now(),duration=1450;const tick=now=>{const t=Math.min((now-start)/duration,1),ease=1-Math.pow(1-t,4);el.textContent=Math.round(target*ease).toLocaleString("en-IN");if(t<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);countObserver.unobserve(el)}),{threshold:.7});stats.forEach(el=>countObserver.observe(el))}
+const parallaxImages=$$(".about-image img,.service-large .service-image img");
+if(!reduceMotion&&parallaxImages.length){let parallaxTick=false;const moveParallax=()=>{if(parallaxTick)return;parallaxTick=true;requestAnimationFrame(()=>{parallaxImages.forEach(img=>{const rect=img.parentElement.getBoundingClientRect(),center=rect.top+rect.height/2-innerHeight/2,shift=Math.max(-12,Math.min(12,-center*.018));img.style.translate="0 "+shift+"px"});parallaxTick=false})};addEventListener("scroll",moveParallax,{passive:true});moveParallax()}
 const closeMenu=()=>{toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open navigation");nav?.classList.remove("open")};
 toggle?.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");nav?.classList.toggle("open",open)});
 $$("a",nav||document).forEach(a=>a.addEventListener("click",closeMenu));
