@@ -173,13 +173,21 @@
   </div>
 </section>
 
-<section class="payment section">
-  <div class="container payment-layout">
-    <div><div class="section-top"><span>PAYMENT INFORMATION</span><span>FOR EXISTING CUSTOMERS</span></div><h2>Clear details.<br><em>Simple payments.</em></h2><p>Our payment information remains available here for your convenience.</p></div>
-    <div class="payment-info">
-      <article><span>UPI ID</span><strong>RAJMUDRAENTERPRISES@SBI</strong><a href="upi://pay?pa=RAJMUDRAENTERPRISES@SBI&pn=Rajmudra%20Enterprises">OPEN UPI APP ↗</a></article>
-      <article><span>BANK</span><strong>State Bank of India</strong><p>Mira Bhayander Road Branch<br>IFSC: SBIN0011695</p></article>
-    </div>
+<section class="contact-section" id="connect">
+  <div class="section-shell contact-grid">
+    <div class="contact-copy"><p class="eyebrow eyebrow-light"><i></i> START A CONVERSATION</p><h2>Let's make your<br>workplace work <em>better.</em></h2><p>Tell us what you are planning, improving or trying to solve. We'll help you take the next practical step.</p><a href="tel:+919930899853">+91 99308 99853 ↗</a><a href="mailto:info@rajmudraent.com">info@rajmudraent.com ↗</a><div class="contact-actions"><a class="button button-outline" href="https://wa.me/919930899853" target="_blank" rel="noopener noreferrer">WHATSAPP <b>↗</b></a><a class="button button-outline" href="tel:+919930899853">CALL US <b>↗</b></a></div><small>MIRA ROAD · MUMBAI · THANE</small></div>
+    <form class="contact-form" id="enquiryForm" novalidate>
+      <div class="form-heading"><span>PROJECT ENQUIRY</span><span>LET'S BEGIN</span></div>
+      <div class="form-grid">
+        <label>Name<input name="name" autocomplete="name" required minlength="2" placeholder="Your name"><small class="field-error"></small></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required pattern="[+0-9()\s-]{8,18}" placeholder="+91 ..."><small class="field-error"></small></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"><small class="field-error"></small></label>
+        <label>Service needed<select name="service" required><option value="" disabled selected>Select a service</option><option>Workplace technology</option><option>Networking</option><option>Surveillance / CCTV</option><option>Access & safety</option><option>Ongoing support</option><option>Multiple services / consultation</option></select><small class="field-error"></small></label>
+      </div>
+      <label class="message-label">Message<textarea name="message" rows="4" required minlength="10" placeholder="A little about your business and what you need..."></textarea><small class="field-error"></small></label>
+      <button class="button button-submit" type="submit">PREPARE ENQUIRY <b>↗</b></button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite">After validation, choose WhatsApp and email below to send your enquiry through both channels.</p>
+    </form>
   </div>
 </section>
 </main>
