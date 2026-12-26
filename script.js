@@ -21,6 +21,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 let ticking=false;const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{header?.classList.toggle("scrolled",scrollY>45);const max=document.documentElement.scrollHeight-innerHeight;if(progress)progress.style.width=(max>0?scrollY/max*100:0)+"%";ticking=false})};
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 $$("[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
+$(".service-card[data-service]").forEach(card=>card.addEventListener("click",()=>{const select=$('select[name="service"]',form||document);if(select)select.value=card.dataset.service}));
 const form=$("#enquiryForm"),status=$("#formStatus");
 form?.addEventListener("submit",e=>{
  e.preventDefault();let valid=true;
