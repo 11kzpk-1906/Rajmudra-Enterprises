@@ -20,7 +20,7 @@ export function MotionDirector() {
         touchMultiplier: 1.15,
         anchors: true,
       });
-      lenis.on("scroll", ScrollTrigger.update);
+      lenis.on("scroll", () => ScrollTrigger.update());
       ticker = (time) => lenis?.raf(time * 1000);
       gsap.ticker.add(ticker);
       gsap.ticker.lagSmoothing(0);
