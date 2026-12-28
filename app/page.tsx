@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, Menu, X, Plus, MoveUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Menu, X, MoveUpRight } from "lucide-react";
 import { CinematicField } from "@/components/CinematicField";
 import { MotionDirector } from "@/components/MotionDirector";
 
