@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Menu, X, MoveUpRight } from "lucide-react";
+import { motion } from "motion/react";
 import { CinematicField } from "@/components/CinematicField";
 import { MotionDirector } from "@/components/MotionDirector";
 
@@ -82,7 +83,7 @@ export default function Home() {
           <div className="hero-visual"><CinematicField /><video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/images/architecture-01.webp"><source src="/media/rajmudra-showreel.mp4" type="video/mp4" /></video><div className="hero-shade" /></div>
           <div className="hero-copy">
             <p className="micro-label"><i /> TECHNOLOGY · CONNECTIVITY · SECURITY</p>
-            <h1><span>Business</span><span>infrastructure,</span><em>beautifully considered.</em></h1>
+            <motion.h1 initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}><span>Business</span><span>infrastructure,</span><em>beautifully considered.</em></motion.h1>
             <div className="hero-foot"><p>Connected workplaces. Secure businesses. We bring the essential systems behind modern operations together.</p><a href="#intro" className="round-arrow" aria-label="Discover Rajmudra"><ArrowDown /></a></div>
           </div>
           <div className="hero-glass"><strong>24<small> HRS</small></strong><span>Response commitment<br />Clear support, when it matters.</span></div>

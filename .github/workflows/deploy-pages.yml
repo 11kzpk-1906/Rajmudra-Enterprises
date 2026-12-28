@@ -23,11 +23,33 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - name: Copy existing brand and photography assets into Next.js public
+      - name: Prepare brand, video and photography assets
         run: |
-          mkdir -p public
+          mkdir -p public/media public/images
           cp rajmudra-mark.png favicon.png hero-it.webp it-hardware.webp cctv.webp access-fire-system.webp control-room.webp og-image.jpg public/
           cp CNAME public/CNAME
+          cp "Public copy/Media/video_preview_h264.mp4" public/media/rajmudra-showreel.mp4
+          npm install --no-save --no-package-lock sharp
+          node - <<'NODE'
+          const sharp = require('sharp');
+          const path = require('path');
+          const fs = require('fs');
+          const sources = [
+            ['anastashia-nadya-angkasa-XnAubvnRnYU-unsplash.jpg', 'architecture-01.webp'],
+            ['claudio-poggio-203mSK3x9BI-unsplash.jpg', 'architecture-02.webp'],
+            ['i-p-tKk7L7OIx40-unsplash.jpg', 'architecture-03.webp'],
+            ['squids-z-m25-3hwCQW0-unsplash.jpg', 'architecture-04.webp'],
+          ];
+          (async () => {
+            for (const [source, target] of sources) {
+              const input = path.join('Public copy', 'images', source);
+              if (!fs.existsSync(input)) throw new Error('Missing source image: ' + input);
+              await sharp(input).rotate().resize({ width: 1440, withoutEnlargement: true }).webp({ quality: 80, effort: 5 }).toFile(path.join('public', 'images', target));
+            }
+          })().catch((error) => { console.error(error); process.exit(1); });
+          NODE
+          test -s public/media/rajmudra-showreel.mp4
+          for asset in public/images/architecture-01.webp public/images/architecture-02.webp public/images/architecture-03.webp public/images/architecture-04.webp; do test -s "$asset"; done
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
