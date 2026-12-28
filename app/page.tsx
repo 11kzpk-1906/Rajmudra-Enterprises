@@ -79,7 +79,7 @@ export default function Home() {
 
       <main>
         <section className="hero" id="home">
-          <div className="hero-visual"><CinematicField /><video className="hero-video" autoPlay muted loop playsInline preload="none" poster="/hero-it.webp"><source src="/media/rajmudra-showreel.mp4" type="video/mp4" /></video><div className="hero-shade" /></div>
+          <div className="hero-visual"><CinematicField /><video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/images/architecture-01.webp"><source src="/media/rajmudra-showreel.mp4" type="video/mp4" /></video><div className="hero-shade" /></div>
           <div className="hero-copy">
             <p className="micro-label"><i /> TECHNOLOGY · CONNECTIVITY · SECURITY</p>
             <h1><span>Business</span><span>infrastructure,</span><em>beautifully considered.</em></h1>
@@ -128,7 +128,7 @@ export default function Home() {
         </section>
 
         <section className="section about-section" id="about">
-          <div className="about-image"><img src="https://images.unsplash.com/photo-1780568182699-ba2b2e920598?auto=format&fit=crop&crop=entropy&fm=webp&h=1100&ixlib=rb-4.1.0&q=82&w=900" alt="Minimalist dark concrete architecture with a narrow beam of natural light" loading="lazy" /><span>MUMBAI · THANE · MIRA ROAD</span></div>
+          <div className="about-image"><div className="about-collage" aria-label="Architectural details and spaces"><img src="/images/architecture-01.webp" alt="Warm light passing through a minimal architectural corridor" loading="lazy" /><img src="/images/architecture-02.webp" alt="Quiet modern colonnade with repeating lines" loading="lazy" /><img src="/images/architecture-03.webp" alt="Geometric concrete architecture and shadow" loading="lazy" /><img src="/images/architecture-04.webp" alt="Minimal concrete passage with strong perspective" loading="lazy" /></div><span>MUMBAI · THANE · MIRA ROAD</span></div>
           <div className="about-copy"><div className="section-top"><span>05 / WHO WE ARE</span></div><h2>Practical expertise.<br /><em>Long-term thinking.</em></h2><p>Rajmudra Enterprises supports businesses with IT hardware, networking, surveillance, access control, fire safety and technical support.</p><p>Based in Mira Road and serving Mumbai and Thane, our focus is simple: understand the need, recommend a practical solution and help keep essential systems working.</p><a className="underlined-link" href="#contact">TALK TO OUR TEAM <ArrowUpRight size={16} /></a></div>
         </section>
 
