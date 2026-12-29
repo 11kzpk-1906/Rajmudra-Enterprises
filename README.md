@@ -6,6 +6,7 @@ Cinematic, responsive website for Rajmudra Enterprises — IT hardware, networki
 - Next.js + React + TypeScript
 - GSAP + ScrollTrigger for entrance choreography and scroll-linked motion
 - Three.js + a custom GLSL shader for a lightweight, low-power hero signal field
+- Banna for cursor-built page reveals (MIT-licensed; attribution retained)
 - CSS for layout, responsive behavior, glass treatment and reduced-motion fallbacks
 - Static export for GitHub Pages hosting
 
@@ -16,6 +17,9 @@ npm run dev
 ```
 
 Build the static website with `npm run build`; the deployable site is written to `out/`.
+
+## Banna page construction
+The site loads [Banna](https://github.com/Rokhbin/banna), an MIT-licensed cursor-driven page construction script, from jsDelivr. The integration uses a short session-scoped reveal, a restrained Rajmudra palette, and the upstream attribution link in Banna's status bar. Banna automatically respects reduced-motion preferences, supports Escape and a skip button, and leaves the underlying page content intact. Add `?nobanna` to the URL to disable it for a visit.
 
 ## Business information retained
 - 6+ years of experience
