@@ -7,33 +7,23 @@ import { CinematicField } from "@/components/CinematicField";
 import { MotionDirector } from "@/components/MotionDirector";
 
 const services = [
-  { n: "01", category: "IT INFRASTRUCTURE", title: <>IT hardware &<br />workplace systems</>, image: "/it-hardware.webp", alt: "IT hardware and workplace computing", name: "IT infrastructure", size: "large" },
-  { n: "02", category: "CONNECTIVITY", title: <>Networking &<br />connectivity</>, image: "/hero-it.webp", alt: "Business networking infrastructure", name: "Networking & connectivity" },
-  { n: "03", category: "SURVEILLANCE", title: <>CCTV &<br />surveillance</>, image: "/cctv.webp", alt: "CCTV surveillance system", name: "CCTV & surveillance" },
-  { n: "04", category: "PROTECTION", title: <>Access control &<br />fire safety</>, image: "/access-fire-system.webp", alt: "Access control and fire safety systems", name: "Access control & fire safety" },
-  { n: "05", category: "CONTINUITY", title: <>Technical support & maintenance</>, image: "/control-room.webp", alt: "Technology monitoring and control room", name: "Technical support", size: "wide" },
+  { n: "01", category: "IT INFRASTRUCTURE", title: <>IT hardware &<br />workplace systems</>, detail: "Business computers, peripherals and workplace equipment selected around your team’s needs.", image: "/it-hardware.webp", alt: "IT hardware and workplace computing", name: "IT infrastructure", size: "large" },
+  { n: "02", category: "CONNECTIVITY", title: <>Networking &<br />connectivity</>, detail: "Structured cabling, Wi-Fi and network infrastructure that keeps teams and systems connected.", image: "/hero-it.webp", alt: "Business networking infrastructure", name: "Networking & connectivity" },
+  { n: "03", category: "SURVEILLANCE", title: <>CCTV &<br />surveillance</>, detail: "Surveillance planning, installation and support for better visibility across your premises.", image: "/cctv.webp", alt: "CCTV surveillance system", name: "CCTV & surveillance" },
+  { n: "04", category: "PROTECTION", title: <>Access control &<br />fire safety</>, detail: "Entry management and fire alarm systems that help support safer workplaces.", image: "/access-fire-system.webp", alt: "Access control and fire safety systems", name: "Access control & fire safety" },
+  { n: "05", category: "CONTINUITY", title: <>Technical support & maintenance</>, detail: "Troubleshooting, maintenance and ongoing help for essential business technology.", image: "/control-room.webp", alt: "Technology monitoring and control room", name: "Technical support", size: "wide" },
 ];
 
 const navItems = [["01", "Expertise", "#expertise"], ["02", "Our approach", "#approach"], ["03", "About", "#about"]] as const;
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [introVisible, setIntroVisible] = useState(true);
   const [formStatus, setFormStatus] = useState("");
   const [formLinks, setFormLinks] = useState<{ whatsapp: string; email: string } | null>(null);
   const [year, setYear] = useState("2026");
   const formRef = useRef<HTMLFormElement>(null);
 
-  useEffect(() => {
-    setYear(String(new Date().getFullYear()));
-    try { if (sessionStorage.getItem("rajmudra-cold-open-seen") === "1" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) setIntroVisible(false); }
-    catch { setIntroVisible(false); }
-  }, []);
-
-  const finishIntro = () => {
-    setIntroVisible(false);
-    try { sessionStorage.setItem("rajmudra-cold-open-seen", "1"); } catch { /* private browsing */ }
-  };
+  useEffect(() => { setYear(String(new Date().getFullYear())); }, []);
 
   const prepareEnquiry = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -56,16 +46,8 @@ export default function Home() {
   return (
     <>
       <MotionDirector />
+      <a className="skip-link" href="#main">Skip to content</a>
       <div className="reading-progress" aria-hidden="true" />
-      {introVisible && <div className="cold-open" role="dialog" aria-label="Rajmudra introduction">
-        <div className="cold-open-inner">
-          <p className="micro-label"><i /> RAJMUDRA ENTERPRISES / AN INTRODUCTION</p>
-          <h2><span>YOUR BUSINESS</span><span>DOESN’T RUN</span><em>ON SCREENS.</em></h2>
-          <div className="cold-open-bottom"><span>TECHNOLOGY · PEOPLE · PROGRESS</span><span>EST. FOR WHAT’S NEXT</span></div>
-          <div className="cold-open-line" />
-        </div>
-        <button className="skip-intro" onClick={finishIntro}>Skip introduction <ArrowUpRight size={14} /></button>
-      </div>}
 
       <header className="site-header" id="top">
         <a className="brand" href="#top" aria-label="Rajmudra Enterprises home">
@@ -78,7 +60,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <main>
+      <main id="main">
         <section className="hero" id="home">
           <div className="hero-visual"><CinematicField /><video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/images/architecture-01.webp"><source src="/media/rajmudra-showreel.mp4" type="video/mp4" /></video><div className="hero-shade" /></div>
           <div className="hero-copy">
@@ -107,7 +89,7 @@ export default function Home() {
         <section className="section expertise-section" id="expertise">
           <div className="section-top inverse"><span>02 / WHAT WE DO</span><span>INTEGRATED TECHNOLOGY SOLUTIONS</span></div>
           <div className="section-heading"><h2>Everything connected.<br /><em>Nothing overlooked.</em></h2><p>One considered approach across the systems your workplace relies on.</p></div>
-          <div className="service-grid">{services.map((service) => <a key={service.n} className={"service-card " + (service.size || "")} href="#contact" onClick={() => { const select = formRef.current?.elements.namedItem("service") as HTMLSelectElement | null; if (select) select.value = service.name; }}><div className="service-image"><img src={service.image} alt={service.alt} loading="lazy" /></div><div className="service-info"><span>{service.n} / {service.category}</span><h3>{service.title}</h3><b><MoveUpRight /></b></div></a>)}</div>
+          <div className="service-grid">{services.map((service) => <a key={service.n} className={"service-card " + (service.size || "")} href="#contact" onClick={() => { const select = formRef.current?.elements.namedItem("service") as HTMLSelectElement | null; if (select) select.value = service.name; }}><div className="service-image"><img src={service.image} alt={service.alt} loading="lazy" /></div><div className="service-info"><span>{service.n} / {service.category}</span><h3>{service.title}</h3><p>{service.detail}</p><b><MoveUpRight /></b></div></a>)}</div>
           <div className="section-foot"><span>PLANNED WITH PURPOSE. BUILT FOR THE EVERYDAY.</span><a href="#contact">DISCUSS YOUR REQUIREMENTS ↗</a></div>
         </section>
 
